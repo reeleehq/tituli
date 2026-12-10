@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-26T17:37:04Z",
+  "built_at": "2026-12-10T17:56:15Z",
   "package": {
     "name": "tituli",
     "version": "0.0.22",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "4a06565bb9d0b4fc863e9dc3f9f622606e559c7c",
-    "short_commit": "4a06565",
+    "commit": "7a620a3263985bc350034f082f2634400af74d7a",
+    "short_commit": "7a620a3",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/reeleehq/tituli",
-    "commit_url": "https://github.com/reeleehq/tituli/commit/4a06565bb9d0b4fc863e9dc3f9f622606e559c7c",
+    "commit_url": "https://github.com/reeleehq/tituli/commit/7a620a3263985bc350034f082f2634400af74d7a",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "reeleehq/tituli",
-    "sha": "4197c75c1971f5b6481fb2627a8790391497298f",
+    "sha": "7a620a3263985bc350034f082f2634400af74d7a",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45868938718",
-    "run_url": "https://github.com/reeleehq/tituli/actions/runs/45868938718",
+    "run_id": "48607488481",
+    "run_url": "https://github.com/reeleehq/tituli/actions/runs/48607488481",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.21",
-    "relation": "ahead",
+    "latest": "0.0.23",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/reeleehq/tituli && cd tituli\ngit checkout 4a06565bb9d0b4fc863e9dc3f9f622606e559c7c\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/reeleehq/tituli && cd tituli\ngit checkout 7a620a3263985bc350034f082f2634400af74d7a\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.0.22) is ahead of the latest release on PyPI (0.0.21): these docs describe unreleased code."
+      "The documented version (0.0.22) is behind the latest release on PyPI (0.0.23): `pip install tituli` gives newer code than these docs describe."
     ]
   }
 }

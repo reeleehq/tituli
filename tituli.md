@@ -1,4 +1,4 @@
-> built 2026-11-26 17:37 UTC from 4a06565 (main) · tituli 0.0.22. Details: build_info.json
+> built 2026-12-10 17:56 UTC from 7a620a3 (main) · tituli 0.0.22. Details: build_info.json
 
 # index.html.md
 
@@ -104,7 +104,7 @@ NOT seams: the scrim design, the anchor grid, the type ramp, the ffmpeg encode a
 
 ## Where this sits in the fleet
 
-- **`an` — [thorwhalen/an#155](https://github.com/thorwhalen/an/issues/155)** asked whether per-glyph text belongs in `an` or a sibling package. tituli is the sibling: it owns *typesetting for video* (shaping, metrics, wrap, contrast, safe area, reserved zones, path placement, the title/credits/caption conventions) and emits placed glyphs (`Run` with `unit=glyph|word|line` and an `index`). `an` keeps *motion as structure* and consumes those placements as its option-2 “svg_sprite per glyph, converted at compile time”: `run_outline` turns each run into SVG path data, so an’s runtime never learns what text is. tituli’s own time envelope is deliberately small (fades, stagger, crawl).
+- **`an` — [reeleehq/an#155](https://github.com/reeleehq/an/issues/155)** asked whether per-glyph text belongs in `an` or a sibling package. tituli is the sibling: it owns *typesetting for video* (shaping, metrics, wrap, contrast, safe area, reserved zones, path placement, the title/credits/caption conventions) and emits placed glyphs (`Run` with `unit=glyph|word|line` and an `index`). `an` keeps *motion as structure* and consumes those placements as its option-2 “svg_sprite per glyph, converted at compile time”: `run_outline` turns each run into SVG path data, so an’s runtime never learns what text is. tituli’s own time envelope is deliberately small (fades, stagger, crawl).
 - **`muvid`** keeps its lyric-video vocabulary and ASS burn-in; its `calligram` archetype’s streak solver is `tituli.rain`, generalised over real glyph metrics and any frame, and `text_on_path` / `concrete_page` ceilings (a hardcoded sine; centred rows only; a 0.62-em character estimate) are what `on_path` / `in_shape` / real `Face.length` remove.
 - **`braidio.video.credits_card`** is the plain-list case: `Credits.from_lines(lines)` → `credits_cards`, same never-truncate rule, designed type.
 - **`burns`** owns saliency and the Ken Burns move; tituli only consumes `salient_box`.
@@ -131,7 +131,7 @@ Title-safe 90 % (SMPTE ST 2046-1); WCAG 4.5:1 aimed for, 3:1 floor; sans working
 
 ## Skills
 
-`gh skill install thorwhalen/tituli tituli` — or, after `pip install`, link `tituli/data/skills/tituli` into your agent’s skills directory.
+`gh skill install reeleehq/tituli tituli` — or, after `pip install`, link `tituli/data/skills/tituli` into your agent’s skills directory.
 
 <p class="epythet-aggregates">This documentation as a single file: <a href="tituli.md">tituli.md</a> (Markdown, for agents).</p>
 
@@ -3519,7 +3519,7 @@ face size, advanced along the run exactly as `Face.length()` measures it,
 rotated by the run’s angle and translated to its baseline origin. The result is
 an SVG `d` string in frame pixels (y down), so a caller can draw text with no
 font engine at all — an animation runtime that only knows how to draw SVG, for
-instance (thorwhalen/an#155: \*glyphs as SVG sprites, converted at compile
+instance (reeleehq/an#155: \*glyphs as SVG sprites, converted at compile
 time\*).
 
 ```pycon
@@ -4169,18 +4169,18 @@ Transparent PNGs are flattened onto black.
 
 # About this build
 
-This documentation was built on **2026-11-26 17:37 UTC** from commit <a href="https://github.com/reeleehq/tituli/commit/4a06565bb9d0b4fc863e9dc3f9f622606e559c7c"><code>4a06565</code></a> on branch <code>main</code>, for **tituli 0.0.22** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-10 17:56 UTC** from commit <a href="https://github.com/reeleehq/tituli/commit/7a620a3263985bc350034f082f2634400af74d7a"><code>7a620a3</code></a> on branch <code>main</code>, for **tituli 0.0.22** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.22) is ahead of the latest release on PyPI (0.0.21): these docs describe unreleased code.
+- The documented version (0.0.22) is behind the latest release on PyPI (0.0.23): `pip install tituli` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                        |
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/reeleehq/tituli/commit/4a06565bb9d0b4fc863e9dc3f9f622606e559c7c"><code>4a06565bb9d0b4fc863e9dc3f9f622606e559c7c</code></a> |
+| Commit              | <a href="https://github.com/reeleehq/tituli/commit/7a620a3263985bc350034f082f2634400af74d7a"><code>7a620a3263985bc350034f082f2634400af74d7a</code></a> |
 | Branch              | <code>main</code>                                                                                                                                      |
 | Tags at this commit | none                                                                                                                                                   |
 | Working tree        | clean                                                                                                                                                  |
@@ -4191,15 +4191,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>reeleehq/tituli</code>                                                               |
-| Run          | <a href="https://github.com/reeleehq/tituli/actions/runs/45868938718">45868938718</a>      |
+| Run          | <a href="https://github.com/reeleehq/tituli/actions/runs/48607488481">48607488481</a>      |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>4197c75c1971f5b6481fb2627a8790391497298f</code> (in the history of the built commit) |
+| Event commit | <code>7a620a3263985bc350034f082f2634400af74d7a</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -4218,14 +4218,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/tituli/0.0.21/">0.0.21</a>, older than the documented version (0.0.22).
+Latest release: <a href="https://pypi.org/project/tituli/0.0.23/">0.0.23</a>, newer than the documented version (0.0.22).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/tituli && cd tituli
-git checkout 4a06565bb9d0b4fc863e9dc3f9f622606e559c7c
-pip install "epythet==0.2.25"
+git checkout 7a620a3263985bc350034f082f2634400af74d7a
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
@@ -4251,10 +4251,10 @@ Skills are folders holding a `SKILL.md` (the [Agent Skills](https://agentskills.
 Put tasteful text on video or stills with the `tituli` Python package — title cards, end credits from structured data, captions with a tiny source attribution that stay off the subject, lower thirds, editorial context notes, and calligrams / concrete poems (text along a circle, wave, SVG path, or falling like Apollinaire’s “Il pleut”). Use when asked to “add credits”, “add a title card”, “caption this image”, “label these stills”, “put a name and role on screen”, “add context cards”, “overlay text on this video”, “make a calligram”, “text on a path”, or when a film needs on-screen text that looks designed rather than debug-dumped. Owns placement (title-safe, subject-avoiding, YouTube subtitle band reserved), ink/scrim by contrast, wrapping and shrink-to-fit, scheduling of captions against heavier cards, and ffmpeg compositing. Not for SRT subtitles (use `mixing`).
 
 ```bash
-gh skill install thorwhalen/tituli tituli --agent claude-code
+gh skill install reeleehq/tituli tituli --agent claude-code
 ```
 
-Source: [`tituli/data/skills/tituli`](https://github.com/thorwhalen/tituli/tree/HEAD/tituli/data/skills/tituli) (bundled with the pip package).
+Source: [`tituli/data/skills/tituli`](https://github.com/reeleehq/tituli/tree/HEAD/tituli/data/skills/tituli) (bundled with the pip package).
 
 The bundled skills are also on disk after `pip install tituli`, under the package’s `data/skills/` directory; link them into an agent without network access with `skill link-skills <that directory>`.
 
@@ -4262,16 +4262,16 @@ The bundled skills are also on disk after `pip install tituli`, under the packag
 
 Files agents read before working in this repository.
 
-- [`.claude/CLAUDE.md`](https://github.com/thorwhalen/tituli/tree/HEAD/.claude/CLAUDE.md): read by Claude Code
+- [`.claude/CLAUDE.md`](https://github.com/reeleehq/tituli/tree/HEAD/.claude/CLAUDE.md): read by Claude Code
 
 ## Machine-readable documentation
 
 This site publishes the same documentation in forms that fit an agent’s context window:
 
-- [`llms.txt`](https://thorwhalen.github.io/tituli/llms.txt): an index of every page with a one-line description ([llms.txt](https://llmstxt.org) format)
-- [`tituli.md`](https://thorwhalen.github.io/tituli/tituli.md): the whole documentation as one Markdown file
+- [`llms.txt`](https://reeleehq.github.io/tituli/llms.txt): an index of every page with a one-line description ([llms.txt](https://llmstxt.org) format)
+- [`tituli.md`](https://reeleehq.github.io/tituli/tituli.md): the whole documentation as one Markdown file
 - `<page>.html.md`: a rendered Markdown twin of every page, advertised from each page’s `<head>` with `<link rel="alternate" type="text/markdown">`
-- [`objects.inv`](https://thorwhalen.github.io/tituli/objects.inv): the Sphinx inventory: a symbol-to-URL index (`sphobjinv convert plain objects.inv -`)
+- [`objects.inv`](https://reeleehq.github.io/tituli/objects.inv): the Sphinx inventory: a symbol-to-URL index (`sphobjinv convert plain objects.inv -`)
 
 
 # api.html.md

@@ -8,7 +8,7 @@ face size, advanced along the run exactly as `Face.length()` measures it,
 rotated by the run’s angle and translated to its baseline origin. The result is
 an SVG `d` string in frame pixels (y down), so a caller can draw text with no
 font engine at all — an animation runtime that only knows how to draw SVG, for
-instance (thorwhalen/an#155: \*glyphs as SVG sprites, converted at compile
+instance (reeleehq/an#155: \*glyphs as SVG sprites, converted at compile
 time\*).
 
 ```pycon

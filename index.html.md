@@ -100,7 +100,7 @@ NOT seams: the scrim design, the anchor grid, the type ramp, the ffmpeg encode a
 
 ## Where this sits in the fleet
 
-- **`an` — [thorwhalen/an#155](https://github.com/thorwhalen/an/issues/155)** asked whether per-glyph text belongs in `an` or a sibling package. tituli is the sibling: it owns *typesetting for video* (shaping, metrics, wrap, contrast, safe area, reserved zones, path placement, the title/credits/caption conventions) and emits placed glyphs (`Run` with `unit=glyph|word|line` and an `index`). `an` keeps *motion as structure* and consumes those placements as its option-2 “svg_sprite per glyph, converted at compile time”: `run_outline` turns each run into SVG path data, so an’s runtime never learns what text is. tituli’s own time envelope is deliberately small (fades, stagger, crawl).
+- **`an` — [reeleehq/an#155](https://github.com/reeleehq/an/issues/155)** asked whether per-glyph text belongs in `an` or a sibling package. tituli is the sibling: it owns *typesetting for video* (shaping, metrics, wrap, contrast, safe area, reserved zones, path placement, the title/credits/caption conventions) and emits placed glyphs (`Run` with `unit=glyph|word|line` and an `index`). `an` keeps *motion as structure* and consumes those placements as its option-2 “svg_sprite per glyph, converted at compile time”: `run_outline` turns each run into SVG path data, so an’s runtime never learns what text is. tituli’s own time envelope is deliberately small (fades, stagger, crawl).
 - **`muvid`** keeps its lyric-video vocabulary and ASS burn-in; its `calligram` archetype’s streak solver is `tituli.rain`, generalised over real glyph metrics and any frame, and `text_on_path` / `concrete_page` ceilings (a hardcoded sine; centred rows only; a 0.62-em character estimate) are what `on_path` / `in_shape` / real `Face.length` remove.
 - **`braidio.video.credits_card`** is the plain-list case: `Credits.from_lines(lines)` → `credits_cards`, same never-truncate rule, designed type.
 - **`burns`** owns saliency and the Ken Burns move; tituli only consumes `salient_box`.
@@ -127,6 +127,6 @@ Title-safe 90 % (SMPTE ST 2046-1); WCAG 4.5:1 aimed for, 3:1 floor; sans working
 
 ## Skills
 
-`gh skill install thorwhalen/tituli tituli` — or, after `pip install`, link `tituli/data/skills/tituli` into your agent’s skills directory.
+`gh skill install reeleehq/tituli tituli` — or, after `pip install`, link `tituli/data/skills/tituli` into your agent’s skills directory.
 
 <p class="epythet-aggregates">This documentation as a single file: <a href="tituli.md">tituli.md</a> (Markdown, for agents).</p>
