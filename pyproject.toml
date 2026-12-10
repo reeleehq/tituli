@@ -48,9 +48,9 @@ dependencies = [
 license = "MIT"
 
 [project.urls]
-Homepage = "https://github.com/thorwhalen/tituli"
-Repository = "https://github.com/thorwhalen/tituli"
-Documentation = "https://thorwhalen.github.io/tituli"
+Homepage = "https://github.com/reeleehq/tituli"
+Repository = "https://github.com/reeleehq/tituli"
+Documentation = "https://reeleehq.github.io/tituli"
 
 # Packaging. The shipped skill lives at tituli/data/skills/<name>/ with a
 # relative symlink from .claude/skills/. hatchling walks the tree with
