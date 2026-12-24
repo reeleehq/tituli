@@ -153,19 +153,22 @@ def truncate(
     """Wrap and hard-truncate with an ellipsis at ``max_lines`` lines.
 
     For text whose length you do not control (a licence template blob pasted
-    into an artist field). The result always fits.
+    into an artist field). The result always fits: a word wider than the line
+    (a URL) is cut with an ellipsis too.
     """
+
+    def width(s: str) -> float:
+        return measure(s, style, frame_height, engine=engine)
+
+    def cut(line: str) -> str:
+        while line and width(line + _ELLIPSIS) > max_width:
+            line = line[:-1].rstrip()
+        return line + _ELLIPSIS
+
     lines = wrap(text, style, frame_height, max_width=max_width, engine=engine)
-    if len(lines) <= max_lines:
-        return "\n".join(lines)
-    kept = lines[:max_lines]
-    last = kept[-1]
-    while (
-        last
-        and measure(last + _ELLIPSIS, style, frame_height, engine=engine) > max_width
-    ):
-        last = last[:-1].rstrip()
-    kept[-1] = last + _ELLIPSIS
+    kept = [l if width(l) <= max_width else cut(l) for l in lines[:max_lines]]
+    if len(lines) > max_lines and not kept[-1].endswith(_ELLIPSIS):
+        kept[-1] = cut(kept[-1])
     return "\n".join(kept)
 
 
@@ -238,7 +241,9 @@ class TextDoesNotFit(ValueError):
     Attributes:
         text: what could not be set.
         tried_size: the smallest size attempted, as a fraction of frame height.
-        lines_at_min: how many lines it still needed there.
+        lines_at_min: how many lines it still needed there. Within
+            ``max_lines`` when the lines were few enough but a word was wider
+            than the width allowed.
         max_lines: how many were allowed.
     """
 
@@ -248,10 +253,15 @@ class TextDoesNotFit(ValueError):
         self.lines_at_min = lines_at_min
         self.max_lines = max_lines
         shown = text if len(text) <= 60 else text[:57] + "..."
+        problem = (
+            f"it still needs {lines_at_min}"
+            if lines_at_min > max_lines
+            else "one of its words is wider than the line"
+        )
         super().__init__(
             f"cannot set {shown!r} in {max_lines} line(s) without going below "
             f"the legible minimum ({MIN_LEGIBLE_SIZE:g} of frame height): at "
-            f"{tried_size:g} it still needs {lines_at_min}. Shorten the text, "
+            f"{tried_size:g} {problem}. Shorten the text, "
             f"allow more lines, widen max_width, or do not show it."
         )
 
@@ -267,6 +277,9 @@ def fit(
     engine: "Engine | None" = None,
 ) -> tuple[str, TextStyle]:
     """Wrap ``text`` complete, shrinking the type until it fits — never cutting it.
+
+    It fits when it takes at most ``max_lines`` lines and none of them is wider
+    than ``max_width`` (a word is never broken, so a long one can be).
 
     Returns the wrapped text and the (possibly smaller) style to set it in.
 
@@ -291,7 +304,8 @@ def fit(
         engine: the engine that will draw the text (default: measure with the face).
 
     Raises:
-        TextDoesNotFit: when even ``min_size`` needs more than ``max_lines``.
+        TextDoesNotFit: when even ``min_size`` needs more than ``max_lines``, or
+            leaves a word wider than ``max_width``.
 
     Examples:
         >>> from tituli.style import TextStyle
@@ -306,7 +320,9 @@ def fit(
         st = style.with_(size=size)
         lines = wrap(text, st, frame_height, max_width=max_width, engine=engine)
         last_lines = len(lines)
-        if last_lines <= max_lines:
+        if last_lines <= max_lines and all(
+            measure(l, st, frame_height, engine=engine) <= max_width for l in lines
+        ):
             return "\n".join(lines), st
         if size <= min_size:
             raise TextDoesNotFit(text, size, last_lines, max_lines)
@@ -330,12 +346,10 @@ def _stack(
         if not text:
             continue
         st = style.with_(align=align) if align else style
-        lay = block(text, st, frame, max_width=max_width, y=y, engine=engine)
+        lines = wrap(text, st, frame.height, max_width=max_width, engine=engine)
+        lay = block(lines, st, frame, max_width=max_width, y=y, engine=engine)
         out = out + lay
-        y += (
-            len(text.split("\n")) * lay.meta["line_height"]
-            + st.face(frame.height).size * _GAP_EM
-        )
+        y += len(lines) * lay.meta["line_height"] + st.face(frame.height).size * _GAP_EM
     return out
 
 

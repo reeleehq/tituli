@@ -19,6 +19,7 @@ onto the finished motion video, which is what :func:`overlay` does.
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import replace
 import shutil
@@ -617,7 +618,12 @@ def frames_to_video(
 
 
 def probe_size(video: str | Path) -> tuple[int, int]:
-    """``(width, height)`` of the first video stream, via ffprobe."""
+    """``(width, height)`` of the first video stream **as shown**, via ffprobe.
+
+    A phone stores a portrait clip as landscape plus a rotation. ffmpeg turns the
+    picture before any filter sees it, so the size to lay text out on is the
+    turned one.
+    """
     out = subprocess.run(
         [
             _ffprobe_path(),
@@ -626,17 +632,34 @@ def probe_size(video: str | Path) -> tuple[int, int]:
             "-select_streams",
             "v:0",
             "-show_entries",
-            "stream=width,height",
+            "stream=width,height:stream_side_data=rotation:stream_tags=rotate",
             "-of",
-            "csv=p=0",
+            "json",
             str(video),
         ],
         capture_output=True,
         text=True,
         check=True,
-    ).stdout.strip()
-    w, h = out.split(",")[:2]
-    return int(w), int(h)
+    ).stdout
+    stream = json.loads(out)["streams"][0]
+    w, h = int(stream["width"]), int(stream["height"])
+    return (h, w) if _is_quarter_turn(stream) else (w, h)
+
+
+def _is_quarter_turn(stream: dict) -> bool:
+    """Whether an ffprobe stream is shown turned by 90 or 270 degrees.
+
+    The rotation is in the display matrix; files probed by an older ffprobe may
+    carry it only as a ``rotate`` tag.
+
+    >>> _is_quarter_turn({"side_data_list": [{"rotation": -90}]})
+    True
+    >>> _is_quarter_turn({"tags": {"rotate": "180"}}), _is_quarter_turn({})
+    (False, False)
+    """
+    turns = [d["rotation"] for d in stream.get("side_data_list", []) if "rotation" in d]
+    turns.append(stream.get("tags", {}).get("rotate", 0))
+    return round(float(turns[0])) % 180 == 90
 
 
 __all__ = [
