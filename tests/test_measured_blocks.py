@@ -88,7 +88,7 @@ def test_a_word_too_wide_at_the_smallest_size_is_refused():
     ],
 )
 def test_builders_keep_a_long_word_inside_the_safe_area_or_refuse(build):
-    box = build("photographs/1971/centralpark/0001").bbox()
+    box = build("photographs/1971/01").bbox()
     assert box.x0 >= FRAME.safe.x0 - 0.5 and box.x1 <= FRAME.safe.x1 + 0.5
     with pytest.raises(TextDoesNotFit):
         build(URL * 2)
