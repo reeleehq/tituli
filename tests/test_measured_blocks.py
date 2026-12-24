@@ -10,7 +10,7 @@ import subprocess
 import pytest
 from PIL import Image
 
-from tituli import Frame, TimedOverlay, caption, lower_third, title_card
+from tituli import Frame, TimedOverlay, caption, lower_third, note, title_card
 from tituli.compose import MIN_LEGIBLE_SIZE, TextDoesNotFit, fit, truncate
 from tituli.layout import measure
 from tituli.style import CAPTION, TextStyle
@@ -77,6 +77,7 @@ def test_a_word_too_wide_at_the_smallest_size_is_refused():
     e = exc.value
     assert e.lines_at_min == 1 and e.max_lines == 3
     assert "wider than" in str(e) and "still needs" not in str(e)
+    assert "more lines" not in str(e)  # they would not help
 
 
 @pytest.mark.parametrize(
@@ -92,6 +93,38 @@ def test_builders_keep_a_long_word_inside_the_safe_area_or_refuse(build):
     assert box.x0 >= FRAME.safe.x0 - 0.5 and box.x1 <= FRAME.safe.x1 + 0.5
     with pytest.raises(TextDoesNotFit):
         build(URL * 2)
+
+
+def _text(lay):
+    """What is drawn (a letter-spaced style has one run per character)."""
+    return "".join(r.text for r in lay.runs)
+
+
+@pytest.mark.parametrize("on_overflow", ["fit", "truncate"])
+@pytest.mark.parametrize(
+    "credit", ["https://example.org/photos/1971", "The Harbour Archive, box 12"]
+)
+def test_a_credit_too_wide_for_its_column_is_whole_while_it_is_safe(
+    credit, on_overflow
+):
+    credit = credit.replace(" ", "\u00a0")
+    lay = caption("Harbour, 1971", credit, frame=FRAME, on_overflow=on_overflow)
+    assert _text(lay) == "Harbour, 1971" + credit
+    assert lay.bbox().x1 <= FRAME.safe.x1
+
+
+def test_empty_text_can_be_measured_by_every_engine():
+    pytest.importorskip("uharfbuzz")
+    pytest.importorskip("freetype")
+    from tituli.shaping import HarfBuzzEngine
+
+    engine = HarfBuzzEngine()
+    lay = lower_third("", "the role", frame=FRAME, engine=engine)
+    assert _text(lay) == "the role"
+    lay = note(["one", "", "two"], frame=FRAME, engine=engine)
+    assert _text(lay) == "onetwo"
+    lay = caption("One\n\nTwo", frame=FRAME, engine=engine)
+    assert _text(lay) == "OneTwo"
 
 
 @pytest.mark.parametrize("text", [URL * 2, f"see {URL * 2} for terms", f"{URL * 2} a"])
@@ -143,6 +176,21 @@ def test_probe_size_is_the_size_as_shown(turned_clip, degrees, shown):
     from tituli import video
 
     assert video.probe_size(turned_clip(degrees)) == shown
+
+
+def test_probe_size_names_a_file_without_a_picture(tmp_path):
+    from tituli import video
+
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        pytest.skip("ffmpeg not on PATH")
+    sound = tmp_path / "sound.wav"
+    subprocess.run(
+        [video.ffmpeg_path(), "-y", "-loglevel", "error", "-f", "lavfi"]
+        + ["-i", "sine=d=0.1", str(sound)],
+        check=True,
+    )
+    with pytest.raises(ValueError, match="sound.wav"):
+        video.probe_size(sound)
 
 
 def test_overlay_on_a_turned_film_covers_the_frame_as_shown(turned_clip, tmp_path):

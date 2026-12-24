@@ -76,6 +76,8 @@ def shape(
     """
     import uharfbuzz as hb
 
+    if not text:  # HarfBuzz has no glyph positions to give for an empty buffer
+        return []
     font = _hb_font(path, index, size, variation_key(variations or {}))
     buf = hb.Buffer()
     buf.add_str(text)

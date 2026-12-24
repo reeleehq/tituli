@@ -632,7 +632,7 @@ def probe_size(video: str | Path) -> tuple[int, int]:
             "-select_streams",
             "v:0",
             "-show_entries",
-            "stream=width,height:stream_side_data=rotation:stream_tags=rotate",
+            "stream=width,height:stream_side_data=rotation",
             "-of",
             "json",
             str(video),
@@ -641,25 +641,14 @@ def probe_size(video: str | Path) -> tuple[int, int]:
         text=True,
         check=True,
     ).stdout
-    stream = json.loads(out)["streams"][0]
+    streams = json.loads(out).get("streams")
+    if not streams:
+        raise ValueError(f"no video stream in {str(video)!r}")
+    stream = streams[0]
     w, h = int(stream["width"]), int(stream["height"])
-    return (h, w) if _is_quarter_turn(stream) else (w, h)
-
-
-def _is_quarter_turn(stream: dict) -> bool:
-    """Whether an ffprobe stream is shown turned by 90 or 270 degrees.
-
-    The rotation is in the display matrix; files probed by an older ffprobe may
-    carry it only as a ``rotate`` tag.
-
-    >>> _is_quarter_turn({"side_data_list": [{"rotation": -90}]})
-    True
-    >>> _is_quarter_turn({"tags": {"rotate": "180"}}), _is_quarter_turn({})
-    (False, False)
-    """
-    turns = [d["rotation"] for d in stream.get("side_data_list", []) if "rotation" in d]
-    turns.append(stream.get("tags", {}).get("rotate", 0))
-    return round(float(turns[0])) % 180 == 90
+    turns = [d.get("rotation", 0) for d in stream.get("side_data_list", [])]
+    quarter_turn = any(round(float(t)) % 180 == 90 for t in turns)
+    return (h, w) if quarter_turn else (w, h)
 
 
 __all__ = [

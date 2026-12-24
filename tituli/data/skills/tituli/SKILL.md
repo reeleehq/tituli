@@ -176,6 +176,9 @@ except TextDoesNotFit:
     # 4. don't show it — an absent label beats a false one
 ```
 
+More lines do not help when one word is too wide (a URL, or a sentence written
+without spaces); the message says so. Shorten it or put a line break in it.
+
 Shortening is a judgement call about meaning, which is why the package will not
 make it for you: `1981 · Centr…` tells the viewer the recording is from somewhere
 called Centr. `1981` tells them less and lies about nothing.

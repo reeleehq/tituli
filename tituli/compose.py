@@ -195,37 +195,54 @@ OVERFLOW_POLICIES = ("fit", "truncate")
 def _set_within(
     text: str,
     style: TextStyle,
-    frame_height: float,
+    frame: Frame,
     *,
     max_width: float,
     max_lines: int,
     on_overflow: str,
     engine: "Engine | None" = None,
 ) -> tuple[str, TextStyle]:
-    """Apply an :data:`OVERFLOW_POLICIES` policy, returning (text, style)."""
+    """Apply an :data:`OVERFLOW_POLICIES` policy, returning (text, style).
+
+    ``max_width`` is where lines wrap. A word that is still wider when the type
+    can shrink no more (a URL in a credit) may run past it, up to the width of
+    the safe area: there it is whole and readable.
+    """
     if on_overflow not in OVERFLOW_POLICIES:
         raise ValueError(
             f"on_overflow must be one of {OVERFLOW_POLICIES}, got {on_overflow!r}"
         )
+    fh = frame.height
+
+    def whole(st: TextStyle) -> str | None:
+        """The complete text wrapped at this size; None when it does not stay safe."""
+        lines = wrap(text, st, fh, max_width=max_width, engine=engine)
+        widest = _widest(lines, st, fh, engine)
+        ok = len(lines) <= max_lines and widest <= frame.safe.width
+        return "\n".join(lines) if ok else None
+
+    kwargs = dict(max_width=max_width, max_lines=max_lines, engine=engine)
     if on_overflow == "truncate":
-        return (
-            truncate(
-                text,
-                style,
-                frame_height,
-                max_width=max_width,
-                max_lines=max_lines,
-                engine=engine,
-            ),
-            style,
-        )
-    return fit(
-        text,
-        style,
-        frame_height,
-        max_width=max_width,
-        max_lines=max_lines,
-        engine=engine,
+        body = whole(style)
+        return truncate(text, style, fh, **kwargs) if body is None else body, style
+    try:
+        return fit(text, style, fh, **kwargs)
+    except TextDoesNotFit as e:
+        smallest = style.with_(size=e.tried_size)
+        body = whole(smallest)
+        if body is None:
+            raise
+        return body, smallest
+
+
+def _widest(
+    lines: Sequence[str],
+    style: TextStyle,
+    frame_height: float,
+    engine: "Engine | None" = None,
+) -> float:
+    return max(
+        (measure(l, style, frame_height, engine=engine) for l in lines), default=0.0
     )
 
 
@@ -253,16 +270,16 @@ class TextDoesNotFit(ValueError):
         self.lines_at_min = lines_at_min
         self.max_lines = max_lines
         shown = text if len(text) <= 60 else text[:57] + "..."
-        problem = (
-            f"it still needs {lines_at_min}"
-            if lines_at_min > max_lines
-            else "one of its words is wider than the line"
-        )
+        if lines_at_min > max_lines:
+            problem, remedy = f"it still needs {lines_at_min}", "allow more lines"
+        else:  # more lines cannot help
+            problem = "a part of it that cannot be broken is wider than the line"
+            remedy = "put a space or a line break in it"
         super().__init__(
             f"cannot set {shown!r} in {max_lines} line(s) without going below "
             f"the legible minimum ({MIN_LEGIBLE_SIZE:g} of frame height): at "
             f"{tried_size:g} {problem}. Shorten the text, "
-            f"allow more lines, widen max_width, or do not show it."
+            f"{remedy}, widen max_width, or do not show it."
         )
 
 
@@ -320,9 +337,8 @@ def fit(
         st = style.with_(size=size)
         lines = wrap(text, st, frame_height, max_width=max_width, engine=engine)
         last_lines = len(lines)
-        if last_lines <= max_lines and all(
-            measure(l, st, frame_height, engine=engine) <= max_width for l in lines
-        ):
+        widest = _widest(lines, st, frame_height, engine)
+        if last_lines <= max_lines and widest <= max_width:
             return "\n".join(lines), st
         if size <= min_size:
             raise TextDoesNotFit(text, size, last_lines, max_lines)
@@ -469,7 +485,7 @@ def caption(
     body, style = _set_within(
         text,
         style,
-        frame.height,
+        frame,
         max_width=max_w,
         max_lines=max_lines,
         on_overflow=on_overflow,
@@ -479,7 +495,7 @@ def caption(
         _set_within(
             attribution,
             attribution_style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=2,
             on_overflow=on_overflow,
@@ -541,7 +557,7 @@ def lower_third(
     name_t, name_style = _set_within(
         name,
         name_style,
-        frame.height,
+        frame,
         max_width=max_w,
         max_lines=1,
         on_overflow=on_overflow,
@@ -551,7 +567,7 @@ def lower_third(
         _set_within(
             role,
             role_style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=1,
             on_overflow=on_overflow,
@@ -619,7 +635,7 @@ def note(
         return _set_within(
             text,
             style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=max_lines,
             on_overflow=on_overflow,
