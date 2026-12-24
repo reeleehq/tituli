@@ -153,19 +153,50 @@ def truncate(
     """Wrap and hard-truncate with an ellipsis at ``max_lines`` lines.
 
     For text whose length you do not control (a licence template blob pasted
-    into an artist field). The result always fits.
+    into an artist field). The result always fits: a word wider than the line
+    (a URL) is cut with an ellipsis too.
     """
+    return _truncate(
+        text,
+        style,
+        frame_height,
+        max_width=max_width,
+        widest=max_width,
+        max_lines=max_lines,
+        engine=engine,
+    )
+
+
+def _truncate(
+    text: str,
+    style: TextStyle,
+    frame_height: float,
+    *,
+    max_width: float,
+    widest: float,
+    max_lines: int,
+    engine: "Engine | None" = None,
+) -> str:
+    """:func:`truncate`, where a word may run past ``max_width`` up to ``widest``."""
+
+    def width(s: str) -> float:
+        return measure(s, style, frame_height, engine=engine)
+
+    def cut(line: str) -> str:
+        limit = max_width if width(line) <= max_width else widest
+        fits, too_long = 0, len(line) + 1
+        while too_long - fits > 1:
+            n = (fits + too_long) // 2
+            if width(line[:n].rstrip() + _ELLIPSIS) <= limit:
+                fits = n
+            else:
+                too_long = n
+        return line[:fits].rstrip() + _ELLIPSIS
+
     lines = wrap(text, style, frame_height, max_width=max_width, engine=engine)
-    if len(lines) <= max_lines:
-        return "\n".join(lines)
-    kept = lines[:max_lines]
-    last = kept[-1]
-    while (
-        last
-        and measure(last + _ELLIPSIS, style, frame_height, engine=engine) > max_width
-    ):
-        last = last[:-1].rstrip()
-    kept[-1] = last + _ELLIPSIS
+    kept = [l if width(l) <= widest else cut(l) for l in lines[:max_lines]]
+    if len(lines) > max_lines and not kept[-1].endswith(_ELLIPSIS):
+        kept[-1] = cut(kept[-1])
     return "\n".join(kept)
 
 
@@ -192,38 +223,31 @@ OVERFLOW_POLICIES = ("fit", "truncate")
 def _set_within(
     text: str,
     style: TextStyle,
-    frame_height: float,
+    frame: Frame,
     *,
     max_width: float,
     max_lines: int,
     on_overflow: str,
     engine: "Engine | None" = None,
 ) -> tuple[str, TextStyle]:
-    """Apply an :data:`OVERFLOW_POLICIES` policy, returning (text, style)."""
+    """Apply an :data:`OVERFLOW_POLICIES` policy, returning (text, style).
+
+    ``max_width`` is where lines wrap. A word wider than that (a URL in a credit)
+    may run past it, up to the width of the safe area: it is whole and readable.
+    """
     if on_overflow not in OVERFLOW_POLICIES:
         raise ValueError(
             f"on_overflow must be one of {OVERFLOW_POLICIES}, got {on_overflow!r}"
         )
-    if on_overflow == "truncate":
-        return (
-            truncate(
-                text,
-                style,
-                frame_height,
-                max_width=max_width,
-                max_lines=max_lines,
-                engine=engine,
-            ),
-            style,
-        )
-    return fit(
-        text,
-        style,
-        frame_height,
+    limits = dict(
         max_width=max_width,
+        widest=max(max_width, frame.safe.width),
         max_lines=max_lines,
         engine=engine,
     )
+    if on_overflow == "truncate":
+        return _truncate(text, style, frame.height, **limits), style
+    return _fit(text, style, frame.height, **limits)
 
 
 class TextDoesNotFit(ValueError):
@@ -238,7 +262,9 @@ class TextDoesNotFit(ValueError):
     Attributes:
         text: what could not be set.
         tried_size: the smallest size attempted, as a fraction of frame height.
-        lines_at_min: how many lines it still needed there.
+        lines_at_min: how many lines it still needed there. Within
+            ``max_lines`` when the lines were few enough but a word was wider
+            than the width allowed.
         max_lines: how many were allowed.
     """
 
@@ -248,11 +274,17 @@ class TextDoesNotFit(ValueError):
         self.lines_at_min = lines_at_min
         self.max_lines = max_lines
         shown = text if len(text) <= 60 else text[:57] + "..."
+        if lines_at_min > max_lines:
+            problem = f"it still needs {lines_at_min}"
+            remedy = "allow more lines, widen max_width"
+        else:  # more lines cannot help
+            problem = "a part of it that cannot be broken is wider than the line"
+            remedy = "put a space or a line break in it"  # nor, past the frame, width
         super().__init__(
             f"cannot set {shown!r} in {max_lines} line(s) without going below "
             f"the legible minimum ({MIN_LEGIBLE_SIZE:g} of frame height): at "
-            f"{tried_size:g} it still needs {lines_at_min}. Shorten the text, "
-            f"allow more lines, widen max_width, or do not show it."
+            f"{tried_size:g} {problem}. Shorten the text, "
+            f"{remedy}, or do not show it."
         )
 
 
@@ -267,6 +299,9 @@ def fit(
     engine: "Engine | None" = None,
 ) -> tuple[str, TextStyle]:
     """Wrap ``text`` complete, shrinking the type until it fits — never cutting it.
+
+    It fits when it takes at most ``max_lines`` lines and none of them is wider
+    than ``max_width`` (a word is never broken, so a long one can be).
 
     Returns the wrapped text and the (possibly smaller) style to set it in.
 
@@ -291,7 +326,8 @@ def fit(
         engine: the engine that will draw the text (default: measure with the face).
 
     Raises:
-        TextDoesNotFit: when even ``min_size`` needs more than ``max_lines``.
+        TextDoesNotFit: when even ``min_size`` needs more than ``max_lines``, or
+            leaves a word wider than ``max_width``.
 
     Examples:
         >>> from tituli.style import TextStyle
@@ -300,16 +336,40 @@ def fit(
         >>> body, used.size == st.size
         ('short', True)
     """
+    return _fit(
+        text,
+        style,
+        frame_height,
+        max_width=max_width,
+        widest=max_width,
+        max_lines=max_lines,
+        min_size=min_size,
+        engine=engine,
+    )
+
+
+def _fit(
+    text: str,
+    style: TextStyle,
+    frame_height: float,
+    *,
+    max_width: float,
+    widest: float,
+    max_lines: int,
+    min_size: float = MIN_LEGIBLE_SIZE,
+    engine: "Engine | None" = None,
+) -> tuple[str, TextStyle]:
+    """:func:`fit`, where a word may run past ``max_width`` up to ``widest``."""
     size = style.size
-    last_lines = 1
     while True:
         st = style.with_(size=size)
         lines = wrap(text, st, frame_height, max_width=max_width, engine=engine)
-        last_lines = len(lines)
-        if last_lines <= max_lines:
+        if len(lines) <= max_lines and all(
+            measure(l, st, frame_height, engine=engine) <= widest for l in lines
+        ):
             return "\n".join(lines), st
         if size <= min_size:
-            raise TextDoesNotFit(text, size, last_lines, max_lines)
+            raise TextDoesNotFit(text, size, len(lines), max_lines)
         # 6% steps: fine enough that the shrink is imperceptible, coarse enough
         # to terminate quickly.
         size = max(min_size, size * 0.94)
@@ -330,12 +390,10 @@ def _stack(
         if not text:
             continue
         st = style.with_(align=align) if align else style
-        lay = block(text, st, frame, max_width=max_width, y=y, engine=engine)
+        lines = wrap(text, st, frame.height, max_width=max_width, engine=engine)
+        lay = block(lines, st, frame, max_width=max_width, y=y, engine=engine)
         out = out + lay
-        y += (
-            len(text.split("\n")) * lay.meta["line_height"]
-            + st.face(frame.height).size * _GAP_EM
-        )
+        y += len(lines) * lay.meta["line_height"] + st.face(frame.height).size * _GAP_EM
     return out
 
 
@@ -455,7 +513,7 @@ def caption(
     body, style = _set_within(
         text,
         style,
-        frame.height,
+        frame,
         max_width=max_w,
         max_lines=max_lines,
         on_overflow=on_overflow,
@@ -465,7 +523,7 @@ def caption(
         _set_within(
             attribution,
             attribution_style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=2,
             on_overflow=on_overflow,
@@ -527,7 +585,7 @@ def lower_third(
     name_t, name_style = _set_within(
         name,
         name_style,
-        frame.height,
+        frame,
         max_width=max_w,
         max_lines=1,
         on_overflow=on_overflow,
@@ -537,7 +595,7 @@ def lower_third(
         _set_within(
             role,
             role_style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=1,
             on_overflow=on_overflow,
@@ -605,7 +663,7 @@ def note(
         return _set_within(
             text,
             style,
-            frame.height,
+            frame,
             max_width=max_w,
             max_lines=max_lines,
             on_overflow=on_overflow,

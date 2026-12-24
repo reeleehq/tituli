@@ -19,6 +19,7 @@ onto the finished motion video, which is what :func:`overlay` does.
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import replace
 import shutil
@@ -617,7 +618,12 @@ def frames_to_video(
 
 
 def probe_size(video: str | Path) -> tuple[int, int]:
-    """``(width, height)`` of the first video stream, via ffprobe."""
+    """``(width, height)`` of the first video stream **as shown**, via ffprobe.
+
+    A phone stores a portrait clip as landscape plus a rotation. ffmpeg turns the
+    picture before any filter sees it, so the size to lay text out on is the
+    turned one.
+    """
     out = subprocess.run(
         [
             _ffprobe_path(),
@@ -626,17 +632,23 @@ def probe_size(video: str | Path) -> tuple[int, int]:
             "-select_streams",
             "v:0",
             "-show_entries",
-            "stream=width,height",
+            "stream=width,height:stream_side_data=rotation",
             "-of",
-            "csv=p=0",
+            "json",
             str(video),
         ],
         capture_output=True,
         text=True,
         check=True,
-    ).stdout.strip()
-    w, h = out.split(",")[:2]
-    return int(w), int(h)
+    ).stdout
+    streams = json.loads(out).get("streams")
+    if not streams:
+        raise ValueError(f"no video stream in {str(video)!r}")
+    stream = streams[0]
+    w, h = int(stream["width"]), int(stream["height"])
+    turns = [d.get("rotation", 0) for d in stream.get("side_data_list", [])]
+    quarter_turn = any(round(float(t)) % 180 == 90 for t in turns)
+    return (h, w) if quarter_turn else (w, h)
 
 
 __all__ = [
