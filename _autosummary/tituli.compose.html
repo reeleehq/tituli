@@ -135,8 +135,8 @@
 <p>The composed pieces: title cards, captions with attribution, lower thirds.</p>
 <p>Each function turns a few strings into a <a class="reference internal" href="tituli.layout.html#tituli.layout.Layout" title="tituli.layout.Layout"><code class="xref py py-class docutils literal notranslate"><span class="pre">Layout</span></code></a> placed
 on a <a class="reference internal" href="tituli.frame.html#tituli.frame.Frame" title="tituli.frame.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a>, applying the ink-and-scrim decision the frame’s
-knowledge allows. The pipeline order is fixed and matters: **shape/wrap →
-measure → decide ink → cut the scrim to the measured block → compose**. A scrim
+knowledge allows. The pipeline order is fixed and matters: <strong>shape/wrap →
+measure → decide ink → cut the scrim to the measured block → compose</strong>. A scrim
 sized before the text is measured is how a three-line caption ends up hanging
 off its own backdrop.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">tituli.frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
@@ -288,7 +288,8 @@ in place of an automatic scrim: legible over footage without darkening it.</p>
 <span class="sig-prename descclassname"><span class="pre">tituli.compose.</span></span><span class="sig-name descname"><span class="pre">truncate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_height</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lines</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tituli/compose.html#truncate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tituli.compose.truncate" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tituli.compose.truncate'">¶</a></dt>
 <dd><p>Wrap and hard-truncate with an ellipsis at <code class="docutils literal notranslate"><span class="pre">max_lines</span></code> lines.</p>
 <p>For text whose length you do not control (a licence template blob pasted
-into an artist field). The result always fits.</p>
+into an artist field). The result always fits: a word wider than the line
+(a URL) is cut with an ellipsis too.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>
@@ -320,7 +321,7 @@ into an artist field). The result always fits.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=96ec9c95"></script>
+<script src="../_static/documentation_options.js?v=3294188c"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

@@ -205,7 +205,7 @@ licences into readable roles and names first.
 * **Return type:**
   [`Credits`](tituli.credits.html.md#tituli.credits.Credits)
 
-#### *classmethod* from_lines(lines, , heading='Credits', title='')
+#### *classmethod* from_lines(lines, `*`, heading='Credits', title='')
 
 The plain-list case (what `braidio.video.credits_card` takes).
 
@@ -320,7 +320,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Size plus whatever else is known about the picture text will sit on.
 
-#### *classmethod* blank(size=(1920, 1080), , color=None)
+#### *classmethod* blank(size=(1920, 1080), `*`, color=None)
 
 Rung (a) when `color` is None, rung (b) when it is given.
 
@@ -331,7 +331,7 @@ Rung (a) when `color` is None, rung (b) when it is given.
 
 The frame as a [`Box`](#tituli.Box) starting at the origin.
 
-#### *classmethod* from_image(image, , avoid=None, size=None, delivery=None)
+#### *classmethod* from_image(image, `*`, avoid=None, size=None, delivery=None)
 
 Rung (c), and rung (d) when `avoid` is given.
 
@@ -371,7 +371,7 @@ Mean relative luminance of the pixels under `box`; None if unknown.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### *classmethod* over(stills, , avoid=None, size=None, delivery=None)
+#### *classmethod* over(stills, `*`, avoid=None, size=None, delivery=None)
 
 The frame a caption will sit on *over a time window* of stills.
 
@@ -391,7 +391,7 @@ Fraction of `box` that covers something in `avoid` (0 when nothing).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### place(size, , anchor='auto', region=None)
+#### place(size, `*`, anchor='auto', region=None)
 
 Where to put a block of `size`: a named anchor and its pixel box.
 
@@ -463,7 +463,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Everything the renderer needs: runs on top of plates, in frame pixels.
 
-#### bbox(, include_halo=False)
+#### bbox(`*`, include_halo=False)
 
 Bounds of the runs (plates excluded).
 
@@ -485,7 +485,7 @@ Translate so the runs’ bbox top-left lands on `box`’s top-left.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-#### place_in(frame, , anchor='auto', halo=None)
+#### place_in(frame, `*`, anchor='auto', halo=None)
 
 Where `frame` puts this layout: `(anchor name, box of the glyphs)`.
 
@@ -514,7 +514,7 @@ A copy with every run drawn in `color`.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-#### staggered(, start=0.0, step, ramp)
+#### staggered(`*`, start=0.0, step, ramp)
 
 Reveal runs one after another: run `i` starts at `start + i*step`.
 
@@ -581,7 +581,7 @@ Tangent direction at `s` in degrees (0 = rightwards, 90 = down).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### *classmethod* arc(center, radius, start_deg, end_deg, , samples=512)
+#### *classmethod* arc(center, radius, start_deg, end_deg, `*`, samples=512)
 
 Circular arc; angles in degrees, 0 = right, 90 = down (screen coords).
 
@@ -602,7 +602,7 @@ A Bézier curve of any degree through `controls` (De Casteljau).
 * **Return type:**
   [`Path`](tituli.geometry.html.md#tituli.geometry.Path)
 
-#### *classmethod* circle(center, radius, , start_deg=-90.0)
+#### *classmethod* circle(center, radius, `*`, start_deg=-90.0)
 
 A full circle starting at the top by default, running clockwise.
 
@@ -618,7 +618,7 @@ Whether the path ends where it starts (a circle, a closed SVG path).
 (True, False)
 ```
 
-#### fit(box, , keep_aspect=True)
+#### fit(box, `*`, keep_aspect=True)
 
 Scale and translate so the path’s bounding box fills `box`.
 
@@ -628,7 +628,7 @@ than scaled.
 * **Return type:**
   [`Path`](tituli.geometry.html.md#tituli.geometry.Path)
 
-#### *classmethod* from_function(fn, , samples=512)
+#### *classmethod* from_function(fn, `*`, samples=512)
 
 Sample `fn(t)` for `t` in `[0, 1]`.
 
@@ -695,7 +695,7 @@ A copy moved by `(dx, dy)`.
 * **Return type:**
   [`Path`](tituli.geometry.html.md#tituli.geometry.Path)
 
-#### *classmethod* wave(start, end, , amplitude, cycles=1.0, samples=512)
+#### *classmethod* wave(start, end, `*`, amplitude, cycles=1.0, samples=512)
 
 A sine wave along the segment `start -> end`.
 
@@ -826,7 +826,9 @@ the smallest size attempted, as a fraction of frame height.
 
 #### lines_at_min
 
-how many lines it still needed there.
+how many lines it still needed there. Within
+`max_lines` when the lines were few enough but a word was wider
+than the width allowed.
 
 #### max_lines
 
@@ -914,7 +916,7 @@ A copy of the overlay carrying `layout`.
 * **Return type:**
   [`TimedOverlay`](tituli.schedule.html.md#tituli.schedule.TimedOverlay)
 
-### tituli.along_path(text, path, style, frame, , start=0.0, align='start', offset=0.0, upright=False, color=None, tags=(), engine=None)
+### tituli.along_path(text, path, style, frame, `*`, start=0.0, align='start', offset=0.0, upright=False, color=None, tags=(), engine=None)
 
 Set `text` glyph by glyph along `path` (the path is the baseline).
 
@@ -931,7 +933,7 @@ the one that will draw it; it measures the glyph advances.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.block(text, style, frame, , max_width=None, x=0.0, y=0.0, color=None, unit='line', tags=(), break_at=None, engine=None)
+### tituli.block(text, style, frame, `*`, max_width=None, x=0.0, y=0.0, color=None, unit='line', tags=(), break_at=None, engine=None)
 
 Lay out prose as lines from the top-left corner `(x, y)`.
 
@@ -947,7 +949,7 @@ is placed by the engine’s measure too.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.caption(text, attribution='', , frame, anchor='auto', style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.04, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.25, case='as-is', align='left', opacity=1.0, features=()), attribution_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.02, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='left', opacity=0.85, features=()), max_lines=3, max_width=0.55, ink=None, scrim=None, halo=False, accent=True, on_overflow='fit', engine=None)
+### tituli.caption(text, attribution='', `*`, frame, anchor='auto', style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.04, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.25, case='as-is', align='left', opacity=1.0, features=()), attribution_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.02, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='left', opacity=0.85, features=()), max_lines=3, max_width=0.55, ink=None, scrim=None, halo=False, accent=True, on_overflow='fit', engine=None)
 
 A museum label over a picture: what is on screen, plus a tiny credit line.
 
@@ -990,7 +992,7 @@ Scale `img` to fill `size` and crop the overflow, centred.
 * **Return type:**
   `Image`
 
-### tituli.credits_cards(credits, , frame, style=CreditsStyle(title=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.06, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.005, leading=1.2, case='as-is', align='center', opacity=1.0, features=()), heading=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.024, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.22, leading=1.2, case='upper', align='center', opacity=0.75, features=()), role=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='right', opacity=0.8, features=()), name=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), line=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='center', opacity=1.0, features=()), ink=(255, 255, 255), background=(8, 8, 10)), max_cards=None, engine=None)
+### tituli.credits_cards(credits, `*`, frame, style=CreditsStyle(title=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.06, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.005, leading=1.2, case='as-is', align='center', opacity=1.0, features=()), heading=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.024, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.22, leading=1.2, case='upper', align='center', opacity=0.75, features=()), role=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='right', opacity=0.8, features=()), name=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), line=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='center', opacity=1.0, features=()), ink=(255, 255, 255), background=(8, 8, 10)), max_cards=None, engine=None)
 
 Paginate the roll into cards that each fit the safe area, centred.
 
@@ -1001,7 +1003,7 @@ licence failure invisible to the person responsible for it.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Layout`](tituli.layout.html.md#tituli.layout.Layout)]
 
-### tituli.credits_crawl(credits, , frame, style=CreditsStyle(title=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.06, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.005, leading=1.2, case='as-is', align='center', opacity=1.0, features=()), heading=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.024, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.22, leading=1.2, case='upper', align='center', opacity=0.75, features=()), role=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='right', opacity=0.8, features=()), name=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), line=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='center', opacity=1.0, features=()), ink=(255, 255, 255), background=(8, 8, 10)), engine=None)
+### tituli.credits_crawl(credits, `*`, frame, style=CreditsStyle(title=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.06, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.005, leading=1.2, case='as-is', align='center', opacity=1.0, features=()), heading=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.024, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.22, leading=1.2, case='upper', align='center', opacity=0.75, features=()), role=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.03, leading=1.2, case='as-is', align='right', opacity=0.8, features=()), name=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), line=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='center', opacity=1.0, features=()), ink=(255, 255, 255), background=(8, 8, 10)), engine=None)
 
 One tall layout and its total height in pixels (for [`tituli.video.crawl()`](tituli.video.html.md#tituli.video.crawl)).
 `engine` is the one that will draw it; it measures the rows.
@@ -1019,7 +1021,7 @@ The canonical credits frame: near-black, so ink defaults to white.
 * **Return type:**
   [`Frame`](tituli.frame.html.md#tituli.frame.Frame)
 
-### tituli.decide_ink(frame, box, , preferred=None)
+### tituli.decide_ink(frame, box, `*`, preferred=None)
 
 Choose ink and whether a scrim is needed under `box`.
 
@@ -1052,7 +1054,7 @@ Sorted family names installed on this machine.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### tituli.find_font(family, , weight=400, italic=False, condensed=False)
+### tituli.find_font(family, `*`, weight=400, italic=False, condensed=False)
 
 First installed family in the preference list, at the closest style.
 
@@ -1067,9 +1069,12 @@ True
 * **Return type:**
   [`FontFile`](tituli.fonts.html.md#tituli.fonts.FontFile) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### tituli.fit(text, style, frame_height, , max_width, max_lines, min_size=0.022, engine=None)
+### tituli.fit(text, style, frame_height, `*`, max_width, max_lines, min_size=0.022, engine=None)
 
 Wrap `text` complete, shrinking the type until it fits — never cutting it.
+
+It fits when it takes at most `max_lines` lines and none of them is wider
+than `max_width` (a word is never broken, so a long one can be).
 
 Returns the wrapped text and the (possibly smaller) style to set it in.
 
@@ -1093,7 +1098,8 @@ nothing. Only when shrinking would make the text unreadable does this raise
   * **min_size** ([`float`](https://docs.python.org/3/builtins/functions.html#float)) – legibility floor, as a fraction of frame height.
   * **engine** (`Engine` | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – the engine that will draw the text (default: measure with the face).
 * **Raises:**
-  [**TextDoesNotFit**](#tituli.TextDoesNotFit) – when even `min_size` needs more than `max_lines`.
+  [**TextDoesNotFit**](#tituli.TextDoesNotFit) – when even `min_size` needs more than `max_lines`, or
+      leaves a word wider than `max_width`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`TextStyle`](tituli.style.html.md#tituli.style.TextStyle)]
 
@@ -1107,7 +1113,7 @@ nothing. Only when shrinking would make the text unreadable does this raise
 ('short', True)
 ```
 
-### tituli.fit_size(text, style, frame_height, , max_width, max_height=None, min_size=0.012, step=0.9, break_at=None, engine=None)
+### tituli.fit_size(text, style, frame_height, `*`, max_width, max_height=None, min_size=0.012, step=0.9, break_at=None, engine=None)
 
 Shrink `style.size` until `text` wraps within the given bounds.
 
@@ -1117,7 +1123,7 @@ of frame height, like `size` itself).
 * **Return type:**
   [`TextStyle`](tituli.style.html.md#tituli.style.TextStyle)
 
-### tituli.frames(layout, frame, , duration, fps=30.0, engine=None, hold_after=0.0)
+### tituli.frames(layout, frame, `*`, duration, fps=30.0, engine=None, hold_after=0.0)
 
 Yield one image per video frame, honouring the runs’ reveal envelopes.
 
@@ -1128,7 +1134,7 @@ lazily so a long clip never sits in memory at once.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[`Image`]
 
-### tituli.glossed(pairs, , frame, glyph=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.13, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.0, case='as-is', align='center', opacity=1.0, features=()), gloss=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.045, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.1, case='as-is', align='center', opacity=1.0, features=()), gap=0.012, column_gap=0.08, columns=None, anchor='center', engine=None)
+### tituli.glossed(pairs, `*`, frame, glyph=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.13, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.0, case='as-is', align='center', opacity=1.0, features=()), gloss=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.045, weight=600, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.1, case='as-is', align='center', opacity=1.0, features=()), gap=0.012, column_gap=0.08, columns=None, anchor='center', engine=None)
 
 A row of big glyphs, each with a small reading centred under it.
 
@@ -1149,7 +1155,7 @@ several. Runs are tagged `glyph:i` / `gloss:i` (for staggered reveals).
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.grid(items, , frame, columns=None, gap=0.03, align='center', anchor='center')
+### tituli.grid(items, `*`, frame, columns=None, gap=0.03, align='center', anchor='center')
 
 Blocks in uniform cells, row-major; one row when `columns` is None.
 
@@ -1171,28 +1177,28 @@ True
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.in_shape(text, mask, , frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, repeat=True, engine=None)
+### tituli.in_shape(text, mask, `*`, frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, repeat=True, engine=None)
 
 Pour prose into a silhouette (light = inside). See [`tituli.layout.fill_shape()`](tituli.layout.html.md#tituli.layout.fill_shape).
 
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.ink_for(, luminance, light=(255, 255, 255), dark=(17, 17, 17))
+### tituli.ink_for(`*`, luminance, light=(255, 255, 255), dark=(17, 17, 17))
 
 Pick the ink (light or dark) with more contrast against `luminance`.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### tituli.intertitle(text, , frame, style=None, engine=None)
+### tituli.intertitle(text, `*`, frame, style=None, engine=None)
 
 A silent-film style card: serif italic prose, centred on the frame.
 
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.lower_third(name, role='', , frame, anchor='bottom-left', name_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.042, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), role_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.04, leading=1.2, case='as-is', align='left', opacity=0.9, features=()), ink=None, scrim=None, halo=False, on_overflow='fit', engine=None)
+### tituli.lower_third(name, role='', `*`, frame, anchor='bottom-left', name_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.042, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), role_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.026, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.04, leading=1.2, case='as-is', align='left', opacity=0.9, features=()), ink=None, scrim=None, halo=False, on_overflow='fit', engine=None)
 
 Who is speaking: a name and a role, left-anchored, scrimmed if needed.
 
@@ -1214,7 +1220,7 @@ Resolve an engine by name: `"pillow"` (default) or `"harfbuzz"`.
 * **Return type:**
   `Engine`
 
-### tituli.measure(text, style, frame_height, , engine=None)
+### tituli.measure(text, style, frame_height, `*`, engine=None)
 
 Width in pixels of `text` set in `style` on a frame of that height.
 
@@ -1225,7 +1231,7 @@ wrong wrap points and column pitch.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### tituli.note(lines, , frame, headline='', anchor='top-left', headline_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.055, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.15, case='as-is', align='left', opacity=1.0, features=()), line_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='left', opacity=0.92, features=()), max_width=0.62, ink=None, scrim=None, halo=False, accent=True, on_overflow='fit', engine=None)
+### tituli.note(lines, `*`, frame, headline='', anchor='top-left', headline_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.055, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.15, case='as-is', align='left', opacity=1.0, features=()), line_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.03, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.0, leading=1.4, case='as-is', align='left', opacity=0.92, features=()), max_width=0.62, ink=None, scrim=None, halo=False, accent=True, on_overflow='fit', engine=None)
 
 An editorial context card: an optional headline over equal-weight lines.
 
@@ -1240,7 +1246,7 @@ Raises [`TextDoesNotFit`](#tituli.TextDoesNotFit) if a line cannot be set legibl
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.on_path(text, , shape='wave', frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, upright=False, align='center', fit_text=True, engine=None)
+### tituli.on_path(text, `*`, shape='wave', frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, upright=False, align='center', fit_text=True, engine=None)
 
 Set `text` along a shape inside `box` (default: the safe area, inset).
 
@@ -1264,7 +1270,7 @@ Accept `"#rgb"`, `"#rrggbb"`, `"#rrggbbaa"`, a Pillow name or a tuple.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### tituli.rain(lines, , frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, slants=(0.186, 0.22, 0.257, 0.298, 0.353), head_offsets=(0.0, 7.0, 11.7, 16.4, 19.3), size_ratio=0.86, engine=None)
+### tituli.rain(lines, `*`, frame, style=TextStyle(family=('Georgia', 'Palatino', 'Baskerville', 'Liberation Serif', 'DejaVu Serif', 'Times New Roman'), size=0.035, weight=400, italic=False, condensed=False, color=(17, 17, 17), tracking=0.0, leading=1.2, case='as-is', align='left', opacity=1.0, features=()), box=None, slants=(0.186, 0.22, 0.257, 0.298, 0.353), head_offsets=(0.0, 7.0, 11.7, 16.4, 19.3), size_ratio=0.86, engine=None)
 
 *Il pleut*: each line a streak of upright letters falling across the frame.
 
@@ -1275,7 +1281,7 @@ coordinates — the defaults are Apollinaire’s.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.render(layout, frame, , t=None, engine=None, cache=None)
+### tituli.render(layout, frame, `*`, t=None, engine=None, cache=None)
 
 Render onto the frame: RGBA overlay if it has no background, else RGB.
 
@@ -1284,7 +1290,7 @@ Render onto the frame: RGBA overlay if it has no background, else RGB.
 * **Return type:**
   `Image`
 
-### tituli.render_overlay(layout, size, , t=None, engine=None, cache=None)
+### tituli.render_overlay(layout, size, `*`, t=None, engine=None, cache=None)
 
 The layout on a transparent canvas of `size` (RGBA).
 
@@ -1308,7 +1314,7 @@ Normalised boxes a delivery target keeps for itself.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### tituli.resolve(overlays, , min_readable_s=1.5)
+### tituli.resolve(overlays, `*`, min_readable_s=1.5)
 
 Enforce one overlay per slot at a time: the heavier wins, the lighter yields.
 
@@ -1321,7 +1327,7 @@ never stack.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TimedOverlay`](tituli.schedule.html.md#tituli.schedule.TimedOverlay)]
 
-### tituli.resolve_face(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), , size, weight=400, italic=False, condensed=False, features=())
+### tituli.resolve_face(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), `*`, size, weight=400, italic=False, condensed=False, features=())
 
 Resolve a typeface request to a sized `Face`; never fails.
 
@@ -1342,7 +1348,7 @@ True
 * **Return type:**
   [`Face`](tituli.fonts.html.md#tituli.fonts.Face)
 
-### tituli.resolve_halo(halo, , em, ink)
+### tituli.resolve_halo(halo, `*`, em, ink)
 
 `halo` for type of `em` px set in `ink`: the one rule every renderer shares.
 
@@ -1365,7 +1371,7 @@ Names: `"line"`, `"circle"`, `"arc"`, `"wave"`, `"diagonal"`,
 * **Return type:**
   [`Path`](tituli.geometry.html.md#tituli.geometry.Path)
 
-### tituli.run_outline(run, , precision=2, engine=None)
+### tituli.run_outline(run, `*`, precision=2, engine=None)
 
 The contours of `run` as one SVG path, placed where the run is drawn.
 
@@ -1379,7 +1385,7 @@ than outlined with advances it was not drawn with.
 * **Return type:**
   [`Outline`](tituli.outlines.html.md#tituli.outlines.Outline)
 
-### tituli.safe_area(width, height, , fraction=0.9)
+### tituli.safe_area(width, height, `*`, fraction=0.9)
 
 The centred box holding `fraction` of each dimension.
 
@@ -1391,7 +1397,7 @@ Box(x0=50.0, y0=25.0, x1=950.0, y1=475.0)
 * **Return type:**
   [`Box`](tituli.geometry.html.md#tituli.geometry.Box)
 
-### tituli.schedule_labels(spans, label_for, , suppressed_by=(), hold_s=4.6, repeat_gap_s=150.0, min_readable_s=1.5, slot='top-left', weight=1)
+### tituli.schedule_labels(spans, label_for, `*`, suppressed_by=(), hold_s=4.6, repeat_gap_s=150.0, min_readable_s=1.5, slot='top-left', weight=1)
 
 One label per span, held `hold_s`, with the three rules built in.
 
@@ -1407,7 +1413,7 @@ One label per span, held `hold_s`, with the three rules built in.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TimedOverlay`](tituli.schedule.html.md#tituli.schedule.TimedOverlay)]
 
-### tituli.stack(items, , frame, gap=0.02, align='center', anchor='center')
+### tituli.stack(items, `*`, frame, gap=0.02, align='center', anchor='center')
 
 Blocks top to bottom, `gap` apart, aligned within the widest.
 
@@ -1433,7 +1439,7 @@ True
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.title_card(title, subtitle='', , frame, kicker='', anchor='center', title_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.075, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.01, leading=1.1, case='as-is', align='center', opacity=1.0, features=()), subtitle_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.02, leading=1.3, case='as-is', align='center', opacity=1.0, features=()), kicker_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.022, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.18, leading=1.2, case='upper', align='center', opacity=1.0, features=()), ink=None, scrim=None, halo=False, engine=None)
+### tituli.title_card(title, subtitle='', `*`, frame, kicker='', anchor='center', title_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.075, weight=700, italic=False, condensed=False, color=(255, 255, 255), tracking=-0.01, leading=1.1, case='as-is', align='center', opacity=1.0, features=()), subtitle_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.032, weight=400, italic=False, condensed=False, color=(255, 255, 255), tracking=0.02, leading=1.3, case='as-is', align='center', opacity=1.0, features=()), kicker_style=TextStyle(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), size=0.022, weight=500, italic=False, condensed=False, color=(255, 255, 255), tracking=0.18, leading=1.2, case='upper', align='center', opacity=1.0, features=()), ink=None, scrim=None, halo=False, engine=None)
 
 An opening card: optional kicker, title, optional subtitle.
 
@@ -1447,17 +1453,18 @@ in place of an automatic scrim: legible over footage without darkening it.
 * **Return type:**
   [`Layout`](tituli.layout.html.md#tituli.layout.Layout)
 
-### tituli.truncate(text, style, frame_height, , max_width, max_lines, engine=None)
+### tituli.truncate(text, style, frame_height, `*`, max_width, max_lines, engine=None)
 
 Wrap and hard-truncate with an ellipsis at `max_lines` lines.
 
 For text whose length you do not control (a licence template blob pasted
-into an artist field). The result always fits.
+into an artist field). The result always fits: a word wider than the line
+(a URL) is cut with an ellipsis too.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### tituli.wrap(text, style, frame_height, , max_width, break_at=None, engine=None)
+### tituli.wrap(text, style, frame_height, `*`, max_width, break_at=None, engine=None)
 
 Greedy word wrap on measured widths. Explicit newlines are honoured.
 

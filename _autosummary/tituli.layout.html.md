@@ -62,7 +62,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Everything the renderer needs: runs on top of plates, in frame pixels.
 
-#### bbox(, include_halo=False)
+#### bbox(`*`, include_halo=False)
 
 Bounds of the runs (plates excluded).
 
@@ -84,7 +84,7 @@ Translate so the runs’ bbox top-left lands on `box`’s top-left.
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-#### place_in(frame, , anchor='auto', halo=None)
+#### place_in(frame, `*`, anchor='auto', halo=None)
 
 Where `frame` puts this layout: `(anchor name, box of the glyphs)`.
 
@@ -113,7 +113,7 @@ A copy with every run drawn in `color`.
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-#### staggered(, start=0.0, step, ramp)
+#### staggered(`*`, start=0.0, step, ramp)
 
 Reveal runs one after another: run `i` starts at `start + i*step`.
 
@@ -211,7 +211,7 @@ the measured advance when known, else the text’s length plus tracking.
 * **Type:**
   The width
 
-### tituli.layout.along_path(text, path, style, frame, , start=0.0, align='start', offset=0.0, upright=False, color=None, tags=(), engine=None)
+### tituli.layout.along_path(text, path, style, frame, `*`, start=0.0, align='start', offset=0.0, upright=False, color=None, tags=(), engine=None)
 
 Set `text` glyph by glyph along `path` (the path is the baseline).
 
@@ -228,7 +228,7 @@ the one that will draw it; it measures the glyph advances.
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-### tituli.layout.block(text, style, frame, , max_width=None, x=0.0, y=0.0, color=None, unit='line', tags=(), break_at=None, engine=None)
+### tituli.layout.block(text, style, frame, `*`, max_width=None, x=0.0, y=0.0, color=None, unit='line', tags=(), break_at=None, engine=None)
 
 Lay out prose as lines from the top-left corner `(x, y)`.
 
@@ -270,7 +270,7 @@ apart by class name.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### tituli.layout.fill_shape(text, mask, style, frame, , box, threshold=128, min_span=0.5, color=None, tags=(), repeat=True, engine=None)
+### tituli.layout.fill_shape(text, mask, style, frame, `*`, box, threshold=128, min_span=0.5, color=None, tags=(), repeat=True, engine=None)
 
 Pour prose into a silhouette, row by row — the concrete-poem ‘shape’ case.
 
@@ -285,7 +285,7 @@ that will draw it; it measures the words.
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-### tituli.layout.fit_size(text, style, frame_height, , max_width, max_height=None, min_size=0.012, step=0.9, break_at=None, engine=None)
+### tituli.layout.fit_size(text, style, frame_height, `*`, max_width, max_height=None, min_size=0.012, step=0.9, break_at=None, engine=None)
 
 Shrink `style.size` until `text` wraps within the given bounds.
 
@@ -295,7 +295,7 @@ of frame height, like `size` itself).
 * **Return type:**
   [`TextStyle`](tituli.style.html.md#tituli.style.TextStyle)
 
-### tituli.layout.glyph_columns(lines, style, frame, , box, slants, head_offsets, word_gap_slots=1, size_ratio=0.86, color=None, tags=(), engine=None)
+### tituli.layout.glyph_columns(lines, style, frame, `*`, box, slants, head_offsets, word_gap_slots=1, size_ratio=0.86, color=None, tags=(), engine=None)
 
 Upright glyphs stepping down slanted streaks — Apollinaire’s *Il pleut*.
 
@@ -311,7 +311,7 @@ how it stays one preset of [`along_path()`](#tituli.layout.along_path) rather th
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-### tituli.layout.measure(text, style, frame_height, , engine=None)
+### tituli.layout.measure(text, style, frame_height, `*`, engine=None)
 
 Width in pixels of `text` set in `style` on a frame of that height.
 
@@ -329,7 +329,7 @@ Concatenate layouts.
 * **Return type:**
   [`Layout`](#tituli.layout.Layout)
 
-### tituli.layout.text_advance(engine, face, text, , per_glyph=False)
+### tituli.layout.text_advance(engine, face, text, `*`, per_glyph=False)
 
 Advance of `text`: the engine that will draw it measures it (tituli#7);
 with no engine, the face does (what `PillowEngine` does).
@@ -341,7 +341,7 @@ its glyphs occupy even for an engine that kerns across characters.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### tituli.layout.wrap(text, style, frame_height, , max_width, break_at=None, engine=None)
+### tituli.layout.wrap(text, style, frame_height, `*`, max_width, break_at=None, engine=None)
 
 Greedy word wrap on measured widths. Explicit newlines are honoured.
 

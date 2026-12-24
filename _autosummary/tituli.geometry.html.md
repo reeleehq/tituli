@@ -146,7 +146,7 @@ Tangent direction at `s` in degrees (0 = rightwards, 90 = down).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### *classmethod* arc(center, radius, start_deg, end_deg, , samples=512)
+#### *classmethod* arc(center, radius, start_deg, end_deg, `*`, samples=512)
 
 Circular arc; angles in degrees, 0 = right, 90 = down (screen coords).
 
@@ -167,7 +167,7 @@ A Bézier curve of any degree through `controls` (De Casteljau).
 * **Return type:**
   [`Path`](#tituli.geometry.Path)
 
-#### *classmethod* circle(center, radius, , start_deg=-90.0)
+#### *classmethod* circle(center, radius, `*`, start_deg=-90.0)
 
 A full circle starting at the top by default, running clockwise.
 
@@ -183,7 +183,7 @@ Whether the path ends where it starts (a circle, a closed SVG path).
 (True, False)
 ```
 
-#### fit(box, , keep_aspect=True)
+#### fit(box, `*`, keep_aspect=True)
 
 Scale and translate so the path’s bounding box fills `box`.
 
@@ -193,7 +193,7 @@ than scaled.
 * **Return type:**
   [`Path`](#tituli.geometry.Path)
 
-#### *classmethod* from_function(fn, , samples=512)
+#### *classmethod* from_function(fn, `*`, samples=512)
 
 Sample `fn(t)` for `t` in `[0, 1]`.
 
@@ -260,7 +260,7 @@ A copy moved by `(dx, dy)`.
 * **Return type:**
   [`Path`](#tituli.geometry.Path)
 
-#### *classmethod* wave(start, end, , amplitude, cycles=1.0, samples=512)
+#### *classmethod* wave(start, end, `*`, amplitude, cycles=1.0, samples=512)
 
 A sine wave along the segment `start -> end`.
 
@@ -279,7 +279,7 @@ Box(x0=80.0, y0=90.0, x1=100.0, y1=100.0)
 * **Return type:**
   [`Box`](#tituli.geometry.Box)
 
-### tituli.geometry.safe_area(width, height, , fraction=0.9)
+### tituli.geometry.safe_area(width, height, `*`, fraction=0.9)
 
 The centred box holding `fraction` of each dimension.
 

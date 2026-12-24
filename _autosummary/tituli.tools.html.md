@@ -23,7 +23,7 @@ a file, and returns a dict describing what it wrote.
 | [`overlay_video`](#tituli.tools.overlay_video)(video, overlays, \*[, out, ...])   | Composite captions/lower thirds/images onto a finished video in one ffmpeg pass. |
 | [`title_card`](#tituli.tools.title_card)(title[, subtitle, out, ...])          | Render a title card to `out` (PNG, or MP4 when `duration` is given).             |
 
-### tituli.tools.calligram(text, , out='calligram.png', shape='wave', size=None, background='#f4f1e8', upright=False, mask=None, reveal=None, engine=None)
+### tituli.tools.calligram(text, `*`, out='calligram.png', shape='wave', size=None, background='#f4f1e8', upright=False, mask=None, reveal=None, engine=None)
 
 Lay `text` along a shape (`circle`, `wave`, `arc`, an SVG path, `rain`).
 
@@ -36,7 +36,7 @@ glyph-by-glyph reveal rather than a PNG. `engine` is `"pillow"`
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### tituli.tools.caption(image, text, attribution='', , out='captioned.png', anchor='auto', avoid='saliency', delivery='youtube', size=None, overlay_only=False, engine=None, halo=False)
+### tituli.tools.caption(image, text, attribution='', `*`, out='captioned.png', anchor='auto', avoid='saliency', delivery='youtube', size=None, overlay_only=False, engine=None, halo=False)
 
 Put a museum-label caption and a tiny attribution on `image`.
 
@@ -50,7 +50,7 @@ instead of a scrim (a centred caption over footage).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### tituli.tools.credits(spec, , out='credits.mp4', mode='crawl', size=None, speed=None, hold=None, background=None, audio=None, engine=None)
+### tituli.tools.credits(spec, `*`, out='credits.mp4', mode='crawl', size=None, speed=None, hold=None, background=None, audio=None, engine=None)
 
 Render credits from a JSON spec file (or JSON string) to `out`.
 
@@ -70,7 +70,7 @@ List installed font families (optionally filtered by substring).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### tituli.tools.lower_third(name, role='', , out='lower_third.png', background=None, size=None, delivery='youtube', engine=None, halo=False)
+### tituli.tools.lower_third(name, role='', `*`, out='lower_third.png', background=None, size=None, delivery='youtube', engine=None, halo=False)
 
 A name + role block, bottom-left, as a transparent overlay (or on a picture).
 
@@ -80,7 +80,7 @@ the text instead of a scrim.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### tituli.tools.overlay_video(video, overlays, , out='overlaid.mp4', delivery='youtube', pad_start=0.0, engine=None)
+### tituli.tools.overlay_video(video, overlays, `*`, out='overlaid.mp4', delivery='youtube', pad_start=0.0, engine=None)
 
 Composite captions/lower thirds/images onto a finished video in one ffmpeg pass.
 
@@ -100,7 +100,7 @@ frame held, audio delayed); overlay times are on the padded timeline.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### tituli.tools.title_card(title, subtitle='', , out='title.png', background=None, size=None, kicker='', anchor='center', avoid=None, duration=None, engine=None, halo=False)
+### tituli.tools.title_card(title, subtitle='', `*`, out='title.png', background=None, size=None, kicker='', anchor='center', avoid=None, duration=None, engine=None, halo=False)
 
 Render a title card to `out` (PNG, or MP4 when `duration` is given).
 

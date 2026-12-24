@@ -46,7 +46,7 @@ Advance of `text` as this engine shapes it (kerning, ligatures).
 The engine that measures and draws `face`: Pillow for the embedded
 font (it has no file to shape), this one otherwise.
 
-### tituli.shaping.shape(text, path, index, size, , features=None, variations=None)
+### tituli.shaping.shape(text, path, index, size, `*`, features=None, variations=None)
 
 `[(glyph_id, x_advance, y_advance, x_offset, y_offset), ...]` in pixels.
 

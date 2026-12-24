@@ -3,8 +3,8 @@
 The frame: what the layout engine is allowed to know about the picture.
 
 This module is the answer to “is a text-only video a special case of text over
-video?” — yes, and the axis that unifies them is \*\*how much the layout engine
-knows about the frame\*\*, a ladder:
+video?” — yes, and the axis that unifies them is **how much the layout engine
+knows about the frame**, a ladder:
 
 | rung   | the Frame knows            | so the engine can                                                                                        |
 |--------|----------------------------|----------------------------------------------------------------------------------------------------------|
@@ -15,8 +15,8 @@ knows about the frame\*\*, a ladder:
 
 A single [`Frame`](#tituli.frame.Frame) type carries all four rungs; every rung is optional and
 the engine asks (`luminance_under`, `overlap`) rather than branching on kind.
-The regions-to-avoid input is one keyword, `avoid=`, which takes boxes \*or a
-callable\* `image -> box(es)` — the shape of `burns.salient_box` and of
+The regions-to-avoid input is one keyword, `avoid=`, which takes boxes *or a
+callable* `image -> box(es)` — the shape of `burns.salient_box` and of
 `burns.FacesDetector` — so subject detection plugs in without a dependency.
 
 ```pycon
@@ -44,7 +44,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Size plus whatever else is known about the picture text will sit on.
 
-#### *classmethod* blank(size=(1920, 1080), , color=None)
+#### *classmethod* blank(size=(1920, 1080), `*`, color=None)
 
 Rung (a) when `color` is None, rung (b) when it is given.
 
@@ -55,7 +55,7 @@ Rung (a) when `color` is None, rung (b) when it is given.
 
 The frame as a `Box` starting at the origin.
 
-#### *classmethod* from_image(image, , avoid=None, size=None, delivery=None)
+#### *classmethod* from_image(image, `*`, avoid=None, size=None, delivery=None)
 
 Rung (c), and rung (d) when `avoid` is given.
 
@@ -95,7 +95,7 @@ Mean relative luminance of the pixels under `box`; None if unknown.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### *classmethod* over(stills, , avoid=None, size=None, delivery=None)
+#### *classmethod* over(stills, `*`, avoid=None, size=None, delivery=None)
 
 The frame a caption will sit on *over a time window* of stills.
 
@@ -115,7 +115,7 @@ Fraction of `box` that covers something in `avoid` (0 when nothing).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### place(size, , anchor='auto', region=None)
+#### place(size, `*`, anchor='auto', region=None)
 
 Where to put a block of `size`: a named anchor and its pixel box.
 

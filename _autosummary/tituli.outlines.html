@@ -139,8 +139,8 @@ face size, advanced along the run exactly as <code class="xref py py-meth docuti
 rotated by the run’s angle and translated to its baseline origin. The result is
 an SVG <code class="docutils literal notranslate"><span class="pre">d</span></code> string in frame pixels (y down), so a caller can draw text with no
 font engine at all — an animation runtime that only knows how to draw SVG, for
-instance (reeleehq/an#155: *glyphs as SVG sprites, converted at compile
-time*).</p>
+instance (reeleehq/an#155: <em>glyphs as SVG sprites, converted at compile
+time</em>).</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">tituli.fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">EMBEDDED</span><span class="p">,</span> <span class="n">resolve_face</span>
 </span><span id="line-2"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">tituli.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
 </span><span id="line-3"><span class="gp">&gt;&gt;&gt; </span><span class="n">run</span> <span class="o">=</span> <span class="n">Run</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="n">resolve_face</span><span class="p">(</span><span class="n">EMBEDDED</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">))</span>
@@ -252,7 +252,7 @@ than outlined with advances it was not drawn with.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=96ec9c95"></script>
+<script src="../_static/documentation_options.js?v=3294188c"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

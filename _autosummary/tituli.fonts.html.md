@@ -189,7 +189,7 @@ Sorted family names installed on this machine.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### tituli.fonts.find_font(family, , weight=400, italic=False, condensed=False)
+### tituli.fonts.find_font(family, `*`, weight=400, italic=False, condensed=False)
 
 First installed family in the preference list, at the closest style.
 
@@ -232,7 +232,7 @@ True
 The glyphs of `face`’s font at its [`Face.applied_variations`](#tituli.fonts.Face.applied_variations):
 outlines to draw and `.width` advances (in font units) to measure with.
 
-### tituli.fonts.resolve_face(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), , size, weight=400, italic=False, condensed=False, features=())
+### tituli.fonts.resolve_face(family=('Helvetica Neue', 'Inter', 'Helvetica', 'Avenir Next', 'Roboto', 'Univers', 'Liberation Sans', 'DejaVu Sans', 'Arial'), `*`, size, weight=400, italic=False, condensed=False, features=())
 
 Resolve a typeface request to a sized `Face`; never fails.
 

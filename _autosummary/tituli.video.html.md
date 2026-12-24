@@ -29,7 +29,7 @@ onto the finished motion video, which is what [`overlay()`](#tituli.video.overla
 | [`overlay`](#tituli.video.overlay)(video, overlays, dst, \*[, size, ...])     | Composite timed overlays onto `video` in one ffmpeg pass; audio copied.                       |
 | [`crawl`](#tituli.video.crawl)(tall, dst, \*, size, speed_px_s[, fps, ...]) | Scroll a tall image up through a `size` window at `speed_px_s`.                               |
 | [`frames_to_video`](#tituli.video.frames_to_video)(frames, dst, \*, size[, fps, ...]) | Encode a lazy stream of RGB frames (the kinetic path: per-glyph reveals).                     |
-| [`probe_size`](#tituli.video.probe_size)(video)                                  | `(width, height)` of the first video stream, via ffprobe.                                     |
+| [`probe_size`](#tituli.video.probe_size)(video)                                  | `(width, height)` of the first video stream **as shown**, via ffprobe.                        |
 | [`has_audio`](#tituli.video.has_audio)(video)                                   | Whether `video` has an audio stream, via ffprobe.                                             |
 | [`audio_streams`](#tituli.video.audio_streams)(video)                               | How many audio streams `video` has, via ffprobe.                                              |
 
@@ -58,7 +58,7 @@ Names of the filters this ffmpeg build has.
 * **Return type:**
   [`frozenset`](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### tituli.video.crawl(tall, dst, , size, speed_px_s, fps=30, audio=None, crf=18)
+### tituli.video.crawl(tall, dst, `*`, size, speed_px_s, fps=30, audio=None, crf=18)
 
 Scroll a tall image up through a `size` window at `speed_px_s`.
 
@@ -76,7 +76,7 @@ The ffmpeg binary: `$TITULI_FFMPEG` or the first on PATH.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### tituli.video.frames_to_video(frames, dst, , size, fps=30, audio=None, crf=18)
+### tituli.video.frames_to_video(frames, dst, `*`, size, fps=30, audio=None, crf=18)
 
 Encode a lazy stream of RGB frames (the kinetic path: per-glyph reveals).
 
@@ -90,7 +90,7 @@ Whether `video` has an audio stream, via ffprobe.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### tituli.video.materialize(overlays, , frame, engine=None)
+### tituli.video.materialize(overlays, `*`, frame, engine=None)
 
 Give every overlay a layout, rendering payloads; raise naming any that can’t be.
 
@@ -108,7 +108,7 @@ True
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TimedOverlay`](tituli.schedule.html.md#tituli.schedule.TimedOverlay)]
 
-### tituli.video.overlay(video, overlays, dst, , size=None, frame=None, delivery='youtube', workdir=None, crf=18, preset='medium', engine=None, pad_start=0.0, pad_mode='clone')
+### tituli.video.overlay(video, overlays, dst, `*`, size=None, frame=None, delivery='youtube', workdir=None, crf=18, preset='medium', engine=None, pad_start=0.0, pad_mode='clone')
 
 Composite timed overlays onto `video` in one ffmpeg pass; audio copied.
 
@@ -133,7 +133,11 @@ the intro, the song starting under it 0.8 s in”.
 
 ### tituli.video.probe_size(video)
 
-`(width, height)` of the first video stream, via ffprobe.
+`(width, height)` of the first video stream **as shown**, via ffprobe.
+
+A phone stores a portrait clip as landscape plus a rotation. ffmpeg turns the
+picture before any filter sees it, so the size to lay text out on is the
+turned one.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
@@ -145,7 +149,7 @@ Raise [`FfmpegError`](#tituli.video.FfmpegError) naming any missing filter.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### tituli.video.still(image, dst, , duration, fps=30, fade_in=0.4, fade_out=0.4, audio=None, crf=18)
+### tituli.video.still(image, dst, `*`, duration, fps=30, fade_in=0.4, fade_out=0.4, audio=None, crf=18)
 
 A still held for `duration` seconds with fades — a title or credits card.
 

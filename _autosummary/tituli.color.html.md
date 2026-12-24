@@ -46,7 +46,7 @@ WCAG contrast ratio between two colours (1..21).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### tituli.color.ink_for(, luminance, light=(255, 255, 255), dark=(17, 17, 17))
+### tituli.color.ink_for(`*`, luminance, light=(255, 255, 255), dark=(17, 17, 17))
 
 Pick the ink (light or dark) with more contrast against `luminance`.
 
@@ -67,7 +67,7 @@ Linear blend, `t=0` -> `a`, `t=1` -> `b`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### tituli.color.needs_scrim(ink, luminance, , minimum=4.5)
+### tituli.color.needs_scrim(ink, luminance, `*`, minimum=4.5)
 
 Whether `ink` over that background falls short of `minimum` contrast.
 

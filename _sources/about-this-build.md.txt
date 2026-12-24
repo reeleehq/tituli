@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-10 17:56 UTC** from commit <a href="https://github.com/reeleehq/tituli/commit/7a620a3263985bc350034f082f2634400af74d7a"><code>7a620a3</code></a> on branch <code>main</code>, for **tituli 0.0.22** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 05:19 UTC** from commit <a href="https://github.com/reeleehq/tituli/commit/543fa08f5a46e1797a6f7161f180778b07dbe18c"><code>543fa08</code></a> on branch <code>main</code>, for **tituli 0.0.23** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.22) is behind the latest release on PyPI (0.0.23): `pip install tituli` gives newer code than these docs describe.
+- The documented version (0.0.23) is behind the latest release on PyPI (0.0.24): `pip install tituli` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/reeleehq/tituli/commit/7a620a3263985bc350034f082f2634400af74d7a"><code>7a620a3263985bc350034f082f2634400af74d7a</code></a> |
+| Commit | <a href="https://github.com/reeleehq/tituli/commit/543fa08f5a46e1797a6f7161f180778b07dbe18c"><code>543fa08f5a46e1797a6f7161f180778b07dbe18c</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>reeleehq/tituli</code> |
-| Run | <a href="https://github.com/reeleehq/tituli/actions/runs/48607488481">48607488481</a> |
+| Run | <a href="https://github.com/reeleehq/tituli/actions/runs/51516290977">51516290977</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>7a620a3263985bc350034f082f2634400af74d7a</code> (in the history of the built commit) |
+| Event commit | <code>543fa08f5a46e1797a6f7161f180778b07dbe18c</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.26 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/tituli/0.0.23/">0.0.23</a>, newer than the documented version (0.0.22).
+Latest release: <a href="https://pypi.org/project/tituli/0.0.24/">0.0.24</a>, newer than the documented version (0.0.23).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/tituli && cd tituli
-git checkout 7a620a3263985bc350034f082f2634400af74d7a
-pip install "epythet==0.2.26"
+git checkout 543fa08f5a46e1797a6f7161f180778b07dbe18c
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

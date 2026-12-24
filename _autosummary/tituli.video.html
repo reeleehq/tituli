@@ -174,7 +174,7 @@ onto the finished motion video, which is what <a class="reference internal" href
 <td><p>Encode a lazy stream of RGB frames (the kinetic path: per-glyph reveals).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#tituli.video.probe_size" title="tituli.video.probe_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">probe_size</span></code></a>(video)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code> of the first video stream, via ffprobe.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code> of the first video stream <strong>as shown</strong>, via ffprobe.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#tituli.video.has_audio" title="tituli.video.has_audio"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_audio</span></code></a>(video)</p></td>
 <td><p>Whether <code class="docutils literal notranslate"><span class="pre">video</span></code> has an audio stream, via ffprobe.</p></td>
@@ -307,7 +307,10 @@ the intro, the song starting under it 0.8 s in”.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="tituli.video.probe_size">
 <span class="sig-prename descclassname"><span class="pre">tituli.video.</span></span><span class="sig-name descname"><span class="pre">probe_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">video</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tituli/video.html#probe_size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tituli.video.probe_size" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tituli.video.probe_size'">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code> of the first video stream, via ffprobe.</p>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code> of the first video stream <strong>as shown</strong>, via ffprobe.</p>
+<p>A phone stores a portrait clip as landscape plus a rotation. ffmpeg turns the
+picture before any filter sees it, so the size to lay text out on is the
+turned one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>]</span></p>
@@ -364,7 +367,7 @@ the intro, the song starting under it 0.8 s in”.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=96ec9c95"></script>
+<script src="../_static/documentation_options.js?v=3294188c"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

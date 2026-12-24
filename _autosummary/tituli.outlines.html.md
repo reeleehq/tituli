@@ -8,8 +8,8 @@ face size, advanced along the run exactly as `Face.length()` measures it,
 rotated by the run’s angle and translated to its baseline origin. The result is
 an SVG `d` string in frame pixels (y down), so a caller can draw text with no
 font engine at all — an animation runtime that only knows how to draw SVG, for
-instance (reeleehq/an#155: \*glyphs as SVG sprites, converted at compile
-time\*).
+instance (reeleehq/an#155: *glyphs as SVG sprites, converted at compile
+time*).
 
 ```pycon
 >>> from tituli.fonts import EMBEDDED, resolve_face
@@ -75,7 +75,7 @@ A run’s contours as SVG path data, in frame pixels.
 
 `bbox` is the ink’s bounds (`None` when nothing is inked, e.g. a space).
 
-### tituli.outlines.run_outline(run, , precision=2, engine=None)
+### tituli.outlines.run_outline(run, `*`, precision=2, engine=None)
 
 The contours of `run` as one SVG path, placed where the run is drawn.
 

@@ -2,8 +2,8 @@
 
 A lacing body schema for a rendered caption (`pip install tituli[lacing]`).
 
-URI: `annot://schema/text-overlay/v1`. A caption is an annotation \*\*on the
-image\*\* (`MediaRef(asset_id=<image hash>)`), and when that image sits under an
+URI: `annot://schema/text-overlay/v1`. A caption is an annotation **on the
+image** (`MediaRef(asset_id=<image hash>)`), and when that image sits under an
 audio segment the pair is expressed the way `artful.PanelBody` does it: the
 annotation’s `reference` is the interval on the segment and
 `provenance.was_derived_from` lists both the image `asset_id` and the
@@ -19,7 +19,7 @@ never touches lacing.
 |-------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
 | [`body_for`](#tituli.bodies.body_for)(layout, frame, \*, text[, ...]) | The body dict for a rendered layout — plain data, no lacing needed. |
 
-### tituli.bodies.body_for(layout, frame, , text, attribution='', kind='caption', unlabelled=False)
+### tituli.bodies.body_for(layout, frame, `*`, text, attribution='', kind='caption', unlabelled=False)
 
 The body dict for a rendered layout — plain data, no lacing needed.
 

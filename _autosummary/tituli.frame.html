@@ -134,8 +134,8 @@
 <span id="tituli-frame"></span><h1>tituli.frame<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#module-tituli.frame">¶</a></h1>
 <p>The frame: what the layout engine is allowed to know about the picture.</p>
 <p>This module is the answer to “is a text-only video a special case of text over
-video?” — yes, and the axis that unifies them is **how much the layout engine
-knows about the frame**, a ladder:</p>
+video?” — yes, and the axis that unifies them is <strong>how much the layout engine
+knows about the frame</strong>, a ladder:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>rung</p></th>
@@ -186,8 +186,8 @@ little they cover the subject</p></td>
 </table>
 <p>A single <a class="reference internal" href="#tituli.frame.Frame" title="tituli.frame.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a> type carries all four rungs; every rung is optional and
 the engine asks (<code class="docutils literal notranslate"><span class="pre">luminance_under</span></code>, <code class="docutils literal notranslate"><span class="pre">overlap</span></code>) rather than branching on kind.
-The regions-to-avoid input is one keyword, <code class="docutils literal notranslate"><span class="pre">avoid=</span></code>, which takes boxes *or a
-callable* <code class="docutils literal notranslate"><span class="pre">image</span> <span class="pre">-&gt;</span> <span class="pre">box(es)</span></code> — the shape of <code class="docutils literal notranslate"><span class="pre">burns.salient_box</span></code> and of
+The regions-to-avoid input is one keyword, <code class="docutils literal notranslate"><span class="pre">avoid=</span></code>, which takes boxes <em>or a
+callable</em> <code class="docutils literal notranslate"><span class="pre">image</span> <span class="pre">-&gt;</span> <span class="pre">box(es)</span></code> — the shape of <code class="docutils literal notranslate"><span class="pre">burns.salient_box</span></code> and of
 <code class="docutils literal notranslate"><span class="pre">burns.FacesDetector</span></code> — so subject detection plugs in without a dependency.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Frame</span><span class="o">.</span><span class="n">blank</span><span class="p">((</span><span class="mi">1920</span><span class="p">,</span> <span class="mi">1080</span><span class="p">))</span>
 </span><span id="line-2"><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">luminance_under</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">safe</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>      <span class="c1"># rung (a): unknown</span>
@@ -423,7 +423,7 @@ subject wins; ties fall to preference order.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=96ec9c95"></script>
+<script src="../_static/documentation_options.js?v=3294188c"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

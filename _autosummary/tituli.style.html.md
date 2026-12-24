@@ -2,8 +2,8 @@
 
 Text styles and the tasteful presets.
 
-A [`TextStyle`](#tituli.style.TextStyle) is resolution-independent: `size` is a \*\*fraction of the
-frame height\*\* (`0.04` is 43 px at 1080p, 86 px at 4K) so the same style reads
+A [`TextStyle`](#tituli.style.TextStyle) is resolution-independent: `size` is a **fraction of the
+frame height** (`0.04` is 43 px at 1080p, 86 px at 4K) so the same style reads
 identically at any resolution. It is resolved to pixels by [`TextStyle.face()`](#tituli.style.TextStyle.face)
 once a frame is known.
 

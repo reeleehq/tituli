@@ -8,8 +8,8 @@ Two ways in, both whole:
   and hand them to [`tituli.video.overlay()`](tituli.video.html.md#tituli.video.overlay). tituli composites; it does
   not second-guess your times.
 * **tituli schedules.** [`schedule_labels()`](#tituli.schedule.schedule_labels) derives one label per panel of
-  a cut, with *first appearance*, *repeat gap* and \*suppression by a heavier
-  overlay\* as first-class rules — and the suppression check lives **inside**
+  a cut, with *first appearance*, *repeat gap* and *suppression by a heavier
+  overlay* as first-class rules — and the suppression check lives **inside**
   the loop, so a label that loses its moment to a title card is not recorded
   as shown and gets its next chance. (That ordering bug once left the one
   portrait a cold viewer most needed named unlabelled for nine minutes.)
@@ -96,7 +96,7 @@ A copy of the overlay carrying `layout`.
 * **Return type:**
   [`TimedOverlay`](#tituli.schedule.TimedOverlay)
 
-### tituli.schedule.resolve(overlays, , min_readable_s=1.5)
+### tituli.schedule.resolve(overlays, `*`, min_readable_s=1.5)
 
 Enforce one overlay per slot at a time: the heavier wins, the lighter yields.
 
@@ -109,7 +109,7 @@ never stack.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TimedOverlay`](#tituli.schedule.TimedOverlay)]
 
-### tituli.schedule.schedule_labels(spans, label_for, , suppressed_by=(), hold_s=4.6, repeat_gap_s=150.0, min_readable_s=1.5, slot='top-left', weight=1)
+### tituli.schedule.schedule_labels(spans, label_for, `*`, suppressed_by=(), hold_s=4.6, repeat_gap_s=150.0, min_readable_s=1.5, slot='top-left', weight=1)
 
 One label per span, held `hold_s`, with the three rules built in.
 
