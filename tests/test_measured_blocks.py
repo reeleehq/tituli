@@ -6,6 +6,7 @@ its widest line does, and a film is as wide as it is shown.
 
 import shutil
 import subprocess
+import time
 
 import pytest
 from PIL import Image
@@ -78,6 +79,7 @@ def test_a_word_too_wide_at_the_smallest_size_is_refused():
     assert e.lines_at_min == 1 and e.max_lines == 3
     assert "wider than" in str(e) and "still needs" not in str(e)
     assert "more lines" not in str(e)  # they would not help
+    assert "break in it" in str(e)
 
 
 @pytest.mark.parametrize(
@@ -93,6 +95,11 @@ def test_builders_keep_a_long_word_inside_the_safe_area_or_refuse(build):
     assert box.x0 >= FRAME.safe.x0 - 0.5 and box.x1 <= FRAME.safe.x1 + 0.5
     with pytest.raises(TextDoesNotFit):
         build(URL * 2)
+
+
+def _type_size(lay):
+    """The size of the first run, as a fraction of the frame's height."""
+    return round(lay.runs[0].face.size / FRAME.height, 3)
 
 
 def _text(lay):
@@ -111,6 +118,37 @@ def test_a_credit_too_wide_for_its_column_is_whole_while_it_is_safe(
     lay = caption("Harbour, 1971", credit, frame=FRAME, on_overflow=on_overflow)
     assert _text(lay) == "Harbour, 1971" + credit
     assert lay.bbox().x1 <= FRAME.safe.x1
+
+
+@pytest.mark.parametrize("anchor", ["bottom-left", "bottom", "bottom-right"])
+def test_a_word_wider_than_the_safe_area_is_refused_or_cut(anchor):
+    word, size = "https://example.org/", CAPTION.size
+    while measure(word, CAPTION, FRAME.height) <= FRAME.safe.width:
+        word += "p"
+    assert measure(word, CAPTION, FRAME.height) < FRAME.width  # inside the frame
+    style = CAPTION.with_(size=size)
+    kwargs = dict(frame=FRAME, anchor=anchor, max_lines=1, style=style)
+    whole = caption(word[:-1], **kwargs)
+    assert _text(whole) == word[:-1] and _type_size(whole) == size
+    assert FRAME.safe.x0 - 1 <= whole.bbox().x0
+    assert whole.bbox().x1 <= FRAME.safe.x1 + 1
+    assert _type_size(caption(word, **kwargs)) < size
+    cut = caption(word, on_overflow="truncate", **kwargs)
+    assert _text(cut).endswith("…") and cut.bbox().x1 <= FRAME.safe.x1 + 1
+
+
+def test_a_licence_blob_keeps_its_url_whole():
+    url = "https://creativecommons.org/licenses/by-sa/4.0"
+    blob = f"{url} licensed for reuse with attribution, see the page for the terms " * 2
+    lay = caption("Harbour", blob, frame=FRAME, on_overflow="truncate")
+    assert _text(lay).startswith(f"Harbour{url}") and _text(lay).endswith("…")
+    assert lay.bbox().x1 <= FRAME.safe.x1
+
+
+def test_a_long_word_is_cut_in_a_moment():
+    started = time.perf_counter()
+    cut = truncate("abcdefghij" * 2000, CAPTION, 1920, max_width=534, max_lines=2)
+    assert cut.endswith("…") and time.perf_counter() - started < 5
 
 
 def test_empty_text_can_be_measured_by_every_engine():
